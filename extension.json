@@ -1,0 +1,101 @@
+{
+	"name": "TicketRequest",
+	"version": "0.1",
+	"author": [
+		"Janorovic Volkov"
+	],
+	"url": "https://www.mediawiki.org/wiki/Extension:TicketRequest",
+	"descriptionmsg": "ticketrequest-desc",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.39.0"
+	},
+	"DefaultUserOptions": {
+		"echo-subscriptions-web-ticketrequest": true,
+		"echo-subscriptions-email-ticketrequest": false
+	},
+	"attributes": {
+		"Echo": {
+			"NotificationCategories": {
+				"ticketrequest": {
+					"priority": 3,
+					"title": "echo-category-title-ticketrequest",
+					"tooltip": "echo-pref-tooltip-ticketrequest"
+				}
+			},
+			"Notifications": {
+				"ticketrequest-status": {
+					"category": "ticketrequest",
+					"group": "neutral",
+					"section": "message",
+					"presentation-model": "MediaWiki\\Extension\\TicketRequest\\TicketRequestEchoPresentationModel"
+				},
+				"ticketrequest-comment": {
+					"category": "ticketrequest",
+					"group": "neutral",
+					"section": "message",
+					"presentation-model": "MediaWiki\\Extension\\TicketRequest\\TicketRequestEchoPresentationModel"
+				}
+			}
+		}
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\TicketRequest\\": "src/"
+	},
+	"SpecialPages": {
+		"TicketRequest": "MediaWiki\\Extension\\TicketRequest\\SpecialTicketRequest",
+		"TicketLogs": "MediaWiki\\Extension\\TicketRequest\\SpecialTicketRequestLogs",
+		"TicketLists": "MediaWiki\\Extension\\TicketRequest\\SpecialTicketRequestLists",
+		"TicketCheck": "MediaWiki\\Extension\\TicketRequest\\SpecialTicketRequestCheck",
+		"TicketDetail": "MediaWiki\\Extension\\TicketRequest\\SpecialTicketRequestDetail",
+		"TicketDashboard": "MediaWiki\\Extension\\TicketRequest\\SpecialTicketRequestDashboard"
+	},
+	"Hooks": {},
+	"AvailableRights": [
+		"ticketrequest-create-ipbe",
+		"ticketrequest-create-blockappeal",
+		"ticketrequest-create-revisiondelete",
+		"ticketrequest-view-detail",
+		"ticketrequest-view-log",
+		"ticketrequest-manage"
+	],
+	"GroupPermissions": {
+		"user": {
+			"ticketrequest-create-ipbe": true,
+			"ticketrequest-create-blockappeal": true,
+			"ticketrequest-create-revisiondelete": true
+		},
+		"sysop": {
+			"ticketrequest-manage": true,
+			"ticketrequest-view-detail": true,
+			"ticketrequest-view-log": true
+		}
+	},
+	"MessagesDirs": {
+		"TicketRequest": [
+			"i18n"
+		]
+	},
+	"ResourceModules": {
+		"ext.ticketrequest.styles": {
+			"styles": "ext.ticketrequest.styles.css"
+		},
+		"ext.ticketrequest.confirm": {
+			"scripts": "ext.ticketrequest.confirm.js",
+			"dependencies": [
+				"mediawiki.jqueryMsg"
+			],
+			"messages": [
+				"ticketrequest-confirm-review-intro",
+				"ticketrequest-confirm-cancel",
+				"ticketrequest-confirm-final"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "resources",
+		"remoteExtPath": "TicketRequest/resources"
+	},
+	"manifest_version": 2
+}

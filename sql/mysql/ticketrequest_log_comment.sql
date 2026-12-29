@@ -1,0 +1,1 @@
+ADD trl_comment MEDIUMBLOB NULL
